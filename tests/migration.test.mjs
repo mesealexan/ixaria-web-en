@@ -430,7 +430,7 @@ test('indexable pages have consistent metadata, social cards and structured desc
   }
 });
 
-test('Press lists every publication and alternate link in reverse date order in static HTML', () => {
+test('Press lists selected features with local thumbnails in reverse date order in static HTML', () => {
   const $ = load(fs.readFileSync('dist/press.html', 'utf8'));
   const coverage = JSON.parse(fs.readFileSync('src/data/press.json', 'utf8'));
   const canonical = 'https://ixaria.eu/press.html';
@@ -441,13 +441,25 @@ test('Press lists every publication and alternate link in reverse date order in 
   assert.equal($('#primary-navigation a[aria-current="page"]').text(), 'Press');
   assert.equal(sharedHeader($), sharedHeader(documents.index));
   const dates = $('main time').map((_, el) => $(el).attr('datetime')).get();
-  assert.deepEqual(dates, coverage.map(item => item.date).sort().reverse());
+  const ordered = coverage.toSorted((a, b) => b.date.localeCompare(a.date));
+  assert.deepEqual(dates, ordered.map(item => item.date));
   for (const date of dates) assert.equal(new Date(date).toISOString().slice(0, 10), date);
   const links = $('main ol a').toArray();
   const urls = links.map(el => $(el).attr('href'));
-  assert.deepEqual(urls, coverage.flatMap(item => [item.url, ...(item.editions ?? []).map(edition => edition.url)]));
+  assert.deepEqual(urls, ordered.map(item => item.url));
   assert.equal(new Set(urls).size, urls.length);
-  for (const link of links) {
+  for (const [index, link] of links.entries()) {
+    const { image } = ordered[index];
+    const thumbnail = $(link).find('img');
+    assert.equal(thumbnail.length, image ? 1 : 0);
+    if (image) {
+      assert.equal(thumbnail.attr('src'), image);
+      assert.ok(fs.existsSync(path.join(dist, image)), image);
+      assert.equal(thumbnail.attr('loading'), 'lazy');
+      assert.equal(thumbnail.attr('alt'), '');
+      assert.equal(thumbnail.attr('width'), '480');
+      assert.equal(thumbnail.attr('height'), '270');
+    }
     assert.equal(new URL($(link).attr('href')).protocol, 'https:');
     assert.equal($(link).attr('rel'), 'noopener noreferrer');
     assert.ok($(link).text().trim());

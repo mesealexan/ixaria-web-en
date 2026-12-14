@@ -598,8 +598,15 @@ for (const width of [390, 769, 1440]) {
     }
     await expect(press).toHaveAttribute('aria-current', 'page');
     if (width <= 768) await menu.click();
-    await page.getByRole('navigation', { name: 'Press coverage by year' }).getByText('2022').click();
-    await expect(page.locator('#press-2022 h2')).toBeInViewport();
+    await page.getByRole('navigation', { name: 'Press coverage by year' }).getByText('2023').click();
+    await expect(page.locator('#press-2023 h2')).toBeInViewport();
+    const images = page.locator('.press-link img');
+    expect(await images.count()).toBeGreaterThan(0);
+    await images.evaluateAll(nodes => Promise.all(nodes.map(node => {
+      const image = node as HTMLImageElement;
+      image.loading = 'eager';
+      return image.decode();
+    })));
   });
 }
 
@@ -608,7 +615,7 @@ test('Press coverage and year links work without JavaScript', async ({ browser }
   await page.goto('http://127.0.0.1:4330/press.html');
   await expect(page.locator('#primary-navigation a[href="/press.html"]')).toBeVisible();
   await expect(page.locator('main ol a').first()).toBeVisible();
-  await page.locator('a[href="#press-2022"]').click();
-  await expect(page.locator('#press-2022')).toBeInViewport();
+  await page.locator('a[href="#press-2023"]').click();
+  await expect(page.locator('#press-2023')).toBeInViewport();
   await page.close();
 });
