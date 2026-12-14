@@ -110,6 +110,7 @@ export const site = {
       label: 'About us',
       href: '/#about',
     },
+    { label: 'Press', href: '/press.html' },
   ],
   websiteLinks: [
     {

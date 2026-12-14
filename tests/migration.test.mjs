@@ -190,7 +190,7 @@ test('sitemap contains precisely the indexable canonical pages and valid image U
       .sort(),
     expected.sort(),
   );
-  assert.equal($('url > loc').length, 6);
+  assert.equal($('url > loc').length, 7);
   const images = $('image\\:loc')
     .toArray()
     .map((node) => $(node).text());
@@ -409,7 +409,7 @@ test('all generated CSS font and image references resolve', () => {
 test('indexable pages have consistent metadata, social cards and structured descriptions', () => {
   const titles = new Set();
   const descriptions = new Set();
-  for (const filename of ['index.html', 'review.html', 'pilot.html', 'live.html', 'cofounder.html', 'customer-stories/agache.html']) {
+  for (const filename of ['index.html', 'review.html', 'pilot.html', 'live.html', 'cofounder.html', 'press.html', 'customer-stories/agache.html']) {
     const $ = load(fs.readFileSync(path.join(dist, filename), 'utf8'));
     const title = $('title').text();
     const description = $('meta[name="description"]').attr('content');
@@ -424,8 +424,36 @@ test('indexable pages have consistent metadata, social cards and structured desc
     const page = graph.find(entity => entity['@type'] === 'WebPage');
     assert.equal(page.name, title);
     assert.equal(page.description, description);
-    assert.equal(page.dateModified, '2026-11-17');
+    assert.equal(page.dateModified, filename === 'press.html' ? '2026-12-14' : '2026-11-17');
     assert.equal($('link[href*="fonts.googleapis.com"]').length, 0);
     assert.ok($(`link[rel="preload"][href="${fonts[1].url}"]`).length);
+  }
+});
+
+test('Press lists every publication and alternate link in reverse date order in static HTML', () => {
+  const $ = load(fs.readFileSync('dist/press.html', 'utf8'));
+  const coverage = JSON.parse(fs.readFileSync('src/data/press.json', 'utf8'));
+  const canonical = 'https://ixaria.eu/press.html';
+  assert.equal($('link[rel="canonical"]').attr('href'), canonical);
+  assert.equal($('meta[property="og:url"]').attr('content'), canonical);
+  assert.match($('meta[name="robots"]').attr('content'), /^index, follow/);
+  assert.equal($('h1').length, 1);
+  assert.equal($('#primary-navigation a[aria-current="page"]').text(), 'Press');
+  assert.equal(sharedHeader($), sharedHeader(documents.index));
+  const dates = $('main time').map((_, el) => $(el).attr('datetime')).get();
+  assert.deepEqual(dates, coverage.map(item => item.date).sort().reverse());
+  for (const date of dates) assert.equal(new Date(date).toISOString().slice(0, 10), date);
+  const links = $('main ol a').toArray();
+  const urls = links.map(el => $(el).attr('href'));
+  assert.deepEqual(urls, coverage.flatMap(item => [item.url, ...(item.editions ?? []).map(edition => edition.url)]));
+  assert.equal(new Set(urls).size, urls.length);
+  for (const link of links) {
+    assert.equal(new URL($(link).attr('href')).protocol, 'https:');
+    assert.equal($(link).attr('rel'), 'noopener noreferrer');
+    assert.ok($(link).text().trim());
+  }
+  for (const year of new Set(dates.map(date => date.slice(0, 4)))) {
+    assert.equal($(`main nav a[href="#press-${year}"]`).length, 1);
+    assert.equal($(`#press-${year} time`).length, dates.filter(date => date.startsWith(year)).length);
   }
 });

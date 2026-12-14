@@ -111,6 +111,7 @@ for (const route of [
   '/',
   '/index.html',
   '/cofounder.html',
+  '/press.html',
   '/privacy-policy.html',
   '/terms.html',
   '/cookie-policy.html',
@@ -580,4 +581,34 @@ test('static content, navigation, and FAQs are available with JavaScript disable
     page.locator('main').getByRole('link', { name: 'Book a discovery call', exact: true }),
   ).toHaveCount(2);
   await context.close();
+});
+
+for (const width of [390, 769, 1440]) {
+  test(`Press is accessible through the main menu at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const menu = page.getByRole('button', { name: 'Menu', exact: true });
+    const press = page.locator('#primary-navigation').getByRole('link', { name: 'Press' });
+    if (width <= 768) await menu.click();
+    await press.click();
+    await expect(page).toHaveURL(/\/press\.html$/);
+    if (width <= 768) {
+      await expect(menu).toHaveAttribute('aria-expanded', 'false');
+      await menu.click();
+    }
+    await expect(press).toHaveAttribute('aria-current', 'page');
+    if (width <= 768) await menu.click();
+    await page.getByRole('navigation', { name: 'Press coverage by year' }).getByText('2022').click();
+    await expect(page.locator('#press-2022 h2')).toBeInViewport();
+  });
+}
+
+test('Press coverage and year links work without JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 900 } });
+  await page.goto('http://127.0.0.1:4330/press.html');
+  await expect(page.locator('#primary-navigation a[href="/press.html"]')).toBeVisible();
+  await expect(page.locator('main ol a').first()).toBeVisible();
+  await page.locator('a[href="#press-2022"]').click();
+  await expect(page.locator('#press-2022')).toBeInViewport();
+  await page.close();
 });

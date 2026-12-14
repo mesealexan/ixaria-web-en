@@ -1,6 +1,7 @@
 // Update only when a page's content or metadata changes meaningfully.
 export const pageDates = {
   home: '2026-11-17',
+  press: '2026-12-14',
   review: '2026-11-17',
   pilot: '2026-11-17',
   'live': '2026-11-17',

@@ -18,7 +18,7 @@ const currentPath = Astro.url.pathname;
               {link.children.map(child => <a href={child.href} aria-current={currentPath === child.href ? 'page' : undefined}>{child.label}</a>)}
             </div>
           </details>
-        ) : <a href={link.href}>{link.label}</a>)}
+        ) : <a href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>{link.label}</a>)}
       </div>
       <div class="navbar__right"><Button href={site.bookingUrl} external class="navbar__booking">Book a call</Button></div>
       <button class="navbar__mobile-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primary-navigation">

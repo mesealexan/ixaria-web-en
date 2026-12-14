@@ -1,0 +1,94 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import coverage from '../data/press.json';
+import { pageSEO } from '../seo/pages';
+import { pressStructuredData } from '../seo/press';
+import '../styles/careers.css';
+import '../styles/design-careers.css';
+
+const byYear = Object.groupBy(coverage, item => item.date.slice(0, 4));
+const years = Object.keys(byYear).sort().reverse();
+const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+const languages: Record<string, string> = { en: 'English', ro: 'Romanian', nl: 'Dutch' };
+---
+<MarketingLayout seo={pageSEO.press} structuredData={pressStructuredData()}>
+  <link slot="head" rel="preload" as="image" href="/design/blue-texture-1600.webp" fetchpriority="high" />
+  <section class="job-hero">
+    <div class="job-hero__inner">
+      <h1 class="job-hero__title">Ixaria in the <span>press</span></h1>
+      <p class="job-hero__sub">Articles, interviews and podcasts about Ixaria, our founders and how people buy furniture online.</p>
+    </div>
+  </section>
+  <div class="job-body">
+    <div class="job-layout">
+      <aside class="job-toc">
+        <div class="job-toc__title">Browse by year</div>
+        <nav class="job-toc__list" aria-label="Press coverage by year">
+          {years.map(year => <a href={`#press-${year}`}>{year}</a>)}
+        </nav>
+      </aside>
+      <div class="job-content">
+        {years.map(year => (
+          <section class="job-section" id={`press-${year}`}>
+            <h2 class="job-section__title">{year}</h2>
+            <ol>
+              {byYear[year]!.map(item => (
+                <li>
+                  <div class="press-meta">
+                    <time datetime={item.date}>{dateFormat.format(new Date(item.date))}</time>
+                    {' · '}{languages[item.language]}
+                    {item.context && ` · ${item.context}`}
+                  </div>
+                  <a class="press-link" href={item.url} hreflang={item.language} target="_blank" rel="noopener noreferrer">
+                    <span>
+                      <span class="press-outlet">{item.outlet}</span>
+                      {item.title}
+                    </span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M5 19 19 5M5 5h14v14" />
+                    </svg>
+                  </a>
+                  {item.editions?.map(edition => (
+                    <a class="press-edition" href={edition.url} target="_blank" rel="noopener noreferrer">{edition.label}</a>
+                  ))}
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+</MarketingLayout>
+
+<style>
+  ol { list-style: none; }
+  li { border-top: 1px solid var(--gray-mid); padding-block: 24px; }
+  .press-meta { font-size: 14px; color: var(--gray-text); }
+  .press-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font: 600 clamp(18px, 2vw, 22px)/1.35 var(--font-head);
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+  }
+  .press-outlet {
+    display: block;
+    margin-block: 8px 4px;
+    color: var(--elec);
+    font-size: 15px;
+    letter-spacing: normal;
+  }
+  .press-link svg { flex: none; color: var(--elec); }
+  .press-link:hover, .press-edition {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .press-edition { display: inline-block; padding-block: 10px; font-size: 15px; color: var(--elec); }
+  .job-toc { display: block; }
+  @media (max-width: 768px) {
+    .job-toc__list { display: flex; flex-flow: row wrap; }
+  }
+</style>

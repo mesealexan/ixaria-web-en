@@ -10,6 +10,14 @@ export const pageSEO = {
   review: reviewSEO,
   pilot: implementationSEO(implementationStages[1]!),
   'live': implementationSEO(implementationStages[2]!),
+  press: {
+    path: '/press.html',
+    title: 'Press Coverage and Interviews | IXARIA',
+    description: 'Read articles and interviews with Ixaria’s founders on furniture ecommerce, 3D configurators and how shoppers choose what to buy online.',
+    robots: 'index, follow, max-image-preview:large',
+    openGraph: { type: 'website', locale: 'en_US' },
+    lastModified: pageDates.press,
+  },
   home: {
     path: '/',
     title: homeMetadata.title,

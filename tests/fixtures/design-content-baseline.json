@@ -1,38 +1,38 @@
 {
   "/": {
-    "textBlockHash": "0c380bad5abcee0a768b45b906f6ac896fcf2f42b69467a989271f544e3f4cdf",
-    "textBlocks": 239
+    "textBlockHash": "e306e2b66e14f523cd2f026411829f4529f644bae0578b62a04b9c02b7916db5",
+    "textBlocks": 240
   },
   "/review.html": {
-    "textBlockHash": "de0b56603d000970af8269ca55aaa885065d1cd4c2f11f57c07fb1e077b8b8b4",
-    "textBlocks": 88
+    "textBlockHash": "62c781f30f9484adfbb28c7e8dec84c82569625acd6539e88ac5719a731a8adb",
+    "textBlocks": 89
   },
   "/pilot.html": {
-    "textBlockHash": "e9036488aa6c8c4ec4e4f4c0ac1cc371668416addf8e69586b628a4e7800b395",
-    "textBlocks": 58
+    "textBlockHash": "aa59ea285cdecf84fcf99d0557e80ba25dc15341c3f68a88bc3366ead239e466",
+    "textBlocks": 59
   },
   "/live.html": {
-    "textBlockHash": "70ae4c397966fbc114f96551f5d361a90683eed135f6935de26c2a8f393b27fe",
-    "textBlocks": 56
+    "textBlockHash": "88749dd6b3fdf269c0c7d14eef9723a4f3599fd3fe72a9b515cb13012256de1b",
+    "textBlocks": 57
   },
   "/customer-stories/agache.html": {
-    "textBlockHash": "5df162a985dacf883ea4a0d55ba8cd9a94ca58435a9b9da7945d716c426edca1",
-    "textBlocks": 141
+    "textBlockHash": "fe3fd298094559b6947acf0a3d42118472407c409b60e956a3df58ca2c79e103",
+    "textBlocks": 142
   },
   "/cofounder.html": {
-    "textBlockHash": "1c79cb2a79f0c781872fb519d22b25feb93f83dd67938bdbafed200a1723cbda",
-    "textBlocks": 181
+    "textBlockHash": "fa69511c51fe1ce952855392684edc9d772a6f13d2c0cdedab2df31bb897979c",
+    "textBlocks": 182
   },
   "/privacy-policy.html": {
-    "textBlockHash": "de0d817788385884674adb2c425e704c621de40086ca24153a392ad470e23371",
-    "textBlocks": 72
+    "textBlockHash": "4e7b559ab2897ea978256e81574b5f88dca8b590c647c7f925a394628385d7af",
+    "textBlocks": 73
   },
   "/terms.html": {
-    "textBlockHash": "1ad2cfd28ddebe5b2601c12cc1703e8542691cbcfca77ad6c2410b02cfa6d269",
-    "textBlocks": 60
+    "textBlockHash": "864a129bb6236ea7bcfdfce0914f31810b5c818da62afa8fabc6fe10fe185930",
+    "textBlocks": 61
   },
   "/cookie-policy.html": {
-    "textBlockHash": "e3fa88ce0e27f555e38cee4c3dc1a96600f5b2b74a252ef888aaa7d4e67d208b",
-    "textBlocks": 78
+    "textBlockHash": "f561be8a9360e4c890c2e78432c5017cf2b34a8b2f2fd5a344aaa3d48a62c3ca",
+    "textBlocks": 79
   }
 }
