@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const routes = ['/', '/review.html', '/pilot.html', '/live.html', '/customer-stories/agache.html', '/cofounder.html', '/privacy-policy.html', '/terms.html', '/cookie-policy.html'];
+const routes = ['/', '/review.html', '/pilot.html', '/live.html', '/customer-stories/agache.html', '/cofounder.html', '/press.html', '/privacy-policy.html', '/terms.html', '/cookie-policy.html'];
 
 for (const width of [320, 390, 768, 899, 1024, 1440]) {
   test(`Agache slide 10 phones stay aligned and uncropped at ${width}px`, async ({ page }) => {

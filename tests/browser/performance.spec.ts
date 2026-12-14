@@ -7,7 +7,7 @@ test.use({ trace: 'off' });
 
 const budgets: Record<string, number> = {
   '/': 400_000, '/review.html': 400_000, '/pilot.html': 300_000,
-  '/live.html': 300_000, '/cofounder.html': 420_000,
+  '/live.html': 300_000, '/cofounder.html': 420_000, '/press.html': 420_000,
   '/customer-stories/agache.html': 300_000,
   '/privacy-policy.html': 100_000, '/terms.html': 100_000, '/cookie-policy.html': 100_000,
 };
