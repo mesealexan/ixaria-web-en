@@ -615,6 +615,9 @@ test('Press coverage and year links work without JavaScript', async ({ browser }
   await page.goto('http://127.0.0.1:4330/press.html');
   await expect(page.locator('#primary-navigation a[href="/press.html"]')).toBeVisible();
   await expect(page.locator('main ol a').first()).toBeVisible();
+  const editions = page.locator('main details').first();
+  await editions.locator('summary').click();
+  await expect(editions.locator('a').last()).toBeVisible();
   await page.locator('a[href="#press-2023"]').click();
   await expect(page.locator('#press-2023')).toBeInViewport();
   await page.close();
