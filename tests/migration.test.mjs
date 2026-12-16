@@ -424,13 +424,13 @@ test('indexable pages have consistent metadata, social cards and structured desc
     const page = graph.find(entity => entity['@type'] === 'WebPage');
     assert.equal(page.name, title);
     assert.equal(page.description, description);
-    assert.equal(page.dateModified, filename === 'press.html' ? '2026-12-14' : '2026-11-17');
+    assert.equal(page.dateModified, filename === 'press.html' ? '2026-12-16' : '2026-11-17');
     assert.equal($('link[href*="fonts.googleapis.com"]').length, 0);
     assert.ok($(`link[rel="preload"][href="${fonts[1].url}"]`).length);
   }
 });
 
-test('Press lists selected features with local thumbnails in reverse date order in static HTML', () => {
+test('Press lists coverage and earlier editions with local thumbnails in reverse date order in static HTML', () => {
   const $ = load(fs.readFileSync('dist/press.html', 'utf8'));
   const coverage = JSON.parse(fs.readFileSync('src/data/press.json', 'utf8'));
   const canonical = 'https://ixaria.eu/press.html';
@@ -440,16 +440,33 @@ test('Press lists selected features with local thumbnails in reverse date order 
   assert.equal($('h1').length, 1);
   assert.equal($('#primary-navigation a[aria-current="page"]').text(), 'Press');
   assert.equal(sharedHeader($), sharedHeader(documents.index));
-  const dates = $('main time').map((_, el) => $(el).attr('datetime')).get();
+  const dates = $('main .press-link time').map((_, el) => $(el).attr('datetime')).get();
   const ordered = coverage.toSorted((a, b) => b.date.localeCompare(a.date));
   assert.deepEqual(dates, ordered.map(item => item.date));
-  for (const date of dates) assert.equal(new Date(date).toISOString().slice(0, 10), date);
-  const links = $('main ol a').toArray();
+  for (const date of dates) {
+    assert.match(date, /^\d{4}(-\d{2}-\d{2})?$/);
+    assert.equal(new Date(date).toISOString().slice(0, date.length), date);
+  }
+  const links = $('main .press-link').toArray();
   const urls = links.map(el => $(el).attr('href'));
   assert.deepEqual(urls, ordered.map(item => item.url));
-  assert.equal(new Set(urls).size, urls.length);
+  const allUrls = $('main ol a').map((_, el) => $(el).attr('href')).get();
+  assert.equal(new Set(allUrls).size, allUrls.length);
   for (const [index, link] of links.entries()) {
-    const { image } = ordered[index];
+    const { image, language, date, earlierEditions = [] } = ordered[index];
+    assert.equal($(link).attr('hreflang'), language);
+    assert.ok($(link).find('.press-meta').text().includes(new Intl.DisplayNames('en', { type: 'language' }).of(language)));
+    const editions = $(link).siblings('details').find('a').toArray();
+    assert.deepEqual(editions.map(el => $(el).attr('href')), earlierEditions.map(item => item.url));
+    let previous = date;
+    for (const [i, edition] of editions.entries()) {
+      const published = $(edition).find('time').attr('datetime');
+      assert.equal(published, earlierEditions[i].date);
+      assert.ok(published < previous);
+      assert.equal(new URL($(edition).attr('href')).protocol, 'https:');
+      assert.equal($(edition).attr('rel'), 'noopener noreferrer');
+      previous = published;
+    }
     const thumbnail = $(link).find('img');
     assert.equal(thumbnail.length, image ? 1 : 0);
     if (image) {
@@ -466,6 +483,6 @@ test('Press lists selected features with local thumbnails in reverse date order 
   }
   for (const year of new Set(dates.map(date => date.slice(0, 4)))) {
     assert.equal($(`main nav a[href="#press-${year}"]`).length, 1);
-    assert.equal($(`#press-${year} time`).length, dates.filter(date => date.startsWith(year)).length);
+    assert.equal($(`#press-${year} .press-link time`).length, dates.filter(date => date.startsWith(year)).length);
   }
 });

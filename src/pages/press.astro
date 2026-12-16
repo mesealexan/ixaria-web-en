@@ -10,14 +10,15 @@ const newestFirst = coverage.toSorted((a, b) => b.date.localeCompare(a.date));
 const byYear = Object.groupBy(newestFirst, item => item.date.slice(0, 4));
 const years = Object.keys(byYear).sort().reverse();
 const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
-const languages: Record<string, string> = { en: 'English', ro: 'Romanian' };
+const formatDate = (date: string) => date.length === 4 ? date : dateFormat.format(new Date(date));
+const languages: Record<string, string> = { en: 'English', ro: 'Romanian', nl: 'Dutch' };
 ---
 <MarketingLayout seo={pageSEO.press} structuredData={pressStructuredData()}>
   <link slot="head" rel="preload" as="image" href="/design/blue-texture-800.webp" fetchpriority="high" />
   <section class="job-hero">
     <div class="job-hero__inner">
       <h1 class="job-hero__title">Ixaria in the <span>press</span></h1>
-      <p class="job-hero__sub">Interviews and articles about Ixaria and how we help furniture retailers sell online.</p>
+      <p class="job-hero__sub">Interviews, articles and announcements featuring Ixaria.</p>
     </div>
   </section>
   <div class="job-body">
@@ -41,8 +42,9 @@ const languages: Record<string, string> = { en: 'English', ro: 'Romanian' };
                     )}
                     <span class="press-copy">
                       <span class="press-meta">
-                        <time datetime={item.date}>{dateFormat.format(new Date(item.date))}</time>
+                        <time datetime={item.date}>{formatDate(item.date)}</time>
                         {' · '}{languages[item.language]}
+                        {item.note && <> · {item.note}</>}
                       </span>
                       <span class="press-outlet">{item.outlet}</span>
                       <span class="press-title">{item.title}</span>
@@ -51,6 +53,18 @@ const languages: Record<string, string> = { en: 'English', ro: 'Romanian' };
                       <path d="M5 19 19 5M5 5h14v14" />
                     </svg>
                   </a>
+                  {item.earlierEditions && (
+                    <details class="press-editions">
+                      <summary>Earlier editions from {item.outlet} ({item.earlierEditions.length})</summary>
+                      <div>
+                        {item.earlierEditions.map(edition => (
+                          <a href={edition.url} hreflang={item.language} target="_blank" rel="noopener noreferrer">
+                            <time datetime={edition.date}>{formatDate(edition.date)}</time>
+                          </a>
+                        ))}
+                      </div>
+                    </details>
+                  )}
                 </li>
               ))}
             </ol>
@@ -92,6 +106,10 @@ const languages: Record<string, string> = { en: 'English', ro: 'Romanian' };
   }
   .press-link svg { flex: none; color: var(--elec); }
   .press-link:hover .press-title { text-decoration: underline; text-underline-offset: 4px; }
+  .press-editions { padding-bottom: 20px; font-size: 15px; color: var(--elec); }
+  .press-editions summary { cursor: pointer; font-weight: 600; }
+  .press-editions div { display: flex; flex-wrap: wrap; column-gap: 24px; }
+  .press-editions a { padding-block: 10px; text-decoration: underline; text-underline-offset: 4px; }
   .job-toc { display: block; }
   @media (max-width: 768px) {
     .job-toc__list { display: flex; flex-flow: row wrap; }

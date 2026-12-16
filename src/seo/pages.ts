@@ -13,7 +13,7 @@ export const pageSEO = {
   press: {
     path: '/press.html',
     title: 'Press Coverage and Interviews | IXARIA',
-    description: 'Read articles and interviews with Ixaria’s founders on furniture ecommerce, 3D configurators and how shoppers choose what to buy online.',
+    description: 'Explore Ixaria’s press coverage, from interviews about selling furniture online to news from Innovation Labs, Vest Ventures and PROWpeller.',
     robots: 'index, follow, max-image-preview:large',
     openGraph: { type: 'website', locale: 'en_US' },
     lastModified: pageDates.press,
