@@ -53,18 +53,6 @@ const languages: Record<string, string> = { en: 'English', ro: 'Romanian', nl: '
                       <path d="M5 19 19 5M5 5h14v14" />
                     </svg>
                   </a>
-                  {item.earlierEditions && (
-                    <details class="press-editions">
-                      <summary>Earlier editions from {item.outlet} ({item.earlierEditions.length})</summary>
-                      <div>
-                        {item.earlierEditions.map(edition => (
-                          <a href={edition.url} hreflang={item.language} target="_blank" rel="noopener noreferrer">
-                            <time datetime={edition.date}>{formatDate(edition.date)}</time>
-                          </a>
-                        ))}
-                      </div>
-                    </details>
-                  )}
                 </li>
               ))}
             </ol>
@@ -106,10 +94,6 @@ const languages: Record<string, string> = { en: 'English', ro: 'Romanian', nl: '
   }
   .press-link svg { flex: none; color: var(--elec); }
   .press-link:hover .press-title { text-decoration: underline; text-underline-offset: 4px; }
-  .press-editions { padding-bottom: 20px; font-size: 15px; color: var(--elec); }
-  .press-editions summary { cursor: pointer; font-weight: 600; }
-  .press-editions div { display: flex; flex-wrap: wrap; column-gap: 24px; }
-  .press-editions a { padding-block: 10px; text-decoration: underline; text-underline-offset: 4px; }
   .job-toc { display: block; }
   @media (max-width: 768px) {
     .job-toc__list { display: flex; flex-flow: row wrap; }
