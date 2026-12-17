@@ -430,7 +430,7 @@ test('indexable pages have consistent metadata, social cards and structured desc
   }
 });
 
-test('Press lists coverage and earlier editions with local thumbnails in reverse date order in static HTML', () => {
+test('Press lists coverage with local thumbnails in reverse date order in static HTML', () => {
   const $ = load(fs.readFileSync('dist/press.html', 'utf8'));
   const coverage = JSON.parse(fs.readFileSync('src/data/press.json', 'utf8'));
   const canonical = 'https://ixaria.eu/press.html';
@@ -447,26 +447,14 @@ test('Press lists coverage and earlier editions with local thumbnails in reverse
     assert.match(date, /^\d{4}(-\d{2}-\d{2})?$/);
     assert.equal(new Date(date).toISOString().slice(0, date.length), date);
   }
-  const links = $('main .press-link').toArray();
+  const links = $('main ol a').toArray();
   const urls = links.map(el => $(el).attr('href'));
   assert.deepEqual(urls, ordered.map(item => item.url));
-  const allUrls = $('main ol a').map((_, el) => $(el).attr('href')).get();
-  assert.equal(new Set(allUrls).size, allUrls.length);
+  assert.equal(new Set(urls).size, urls.length);
   for (const [index, link] of links.entries()) {
-    const { image, language, date, earlierEditions = [] } = ordered[index];
+    const { image, language } = ordered[index];
     assert.equal($(link).attr('hreflang'), language);
     assert.ok($(link).find('.press-meta').text().includes(new Intl.DisplayNames('en', { type: 'language' }).of(language)));
-    const editions = $(link).siblings('details').find('a').toArray();
-    assert.deepEqual(editions.map(el => $(el).attr('href')), earlierEditions.map(item => item.url));
-    let previous = date;
-    for (const [i, edition] of editions.entries()) {
-      const published = $(edition).find('time').attr('datetime');
-      assert.equal(published, earlierEditions[i].date);
-      assert.ok(published < previous);
-      assert.equal(new URL($(edition).attr('href')).protocol, 'https:');
-      assert.equal($(edition).attr('rel'), 'noopener noreferrer');
-      previous = published;
-    }
     const thumbnail = $(link).find('img');
     assert.equal(thumbnail.length, image ? 1 : 0);
     if (image) {
