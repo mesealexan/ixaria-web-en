@@ -424,7 +424,7 @@ test('indexable pages have consistent metadata, social cards and structured desc
     const page = graph.find(entity => entity['@type'] === 'WebPage');
     assert.equal(page.name, title);
     assert.equal(page.description, description);
-    assert.equal(page.dateModified, filename === 'press.html' ? '2026-12-16' : '2026-11-17');
+    assert.equal(page.dateModified, filename === 'press.html' ? '2026-12-17' : '2026-11-17');
     assert.equal($('link[href*="fonts.googleapis.com"]').length, 0);
     assert.ok($(`link[rel="preload"][href="${fonts[1].url}"]`).length);
   }
